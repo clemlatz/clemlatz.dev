@@ -20,8 +20,30 @@ import Layout from "../layouts/Layout.astro";
       <textarea class="form-control" id="message" name="message" style="height: 200px" required></textarea>
       <label for="message">Votre message</label>
     </div>
+    <div class="contact-trap" aria-hidden="true">
+      <label for="website">Ne pas remplir ce champ</label>
+      <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+    <input type="hidden" name="token" id="token">
     <div>
       <button type="submit" class="btn btn-primary">Envoyer</button>
     </div>
   </form>
 </Layout>
+
+<style>
+  .contact-trap {
+    position: absolute;
+    left: -9999px;
+  }
+</style>
+
+<script>
+  fetch("/contact.php", { cache: "no-store" })
+    .then((response) => (response.ok ? response.text() : ""))
+    .then((token) => {
+      const field = document.getElementById("token") as HTMLInputElement | null;
+      if (field) field.value = token;
+    })
+    .catch(() => {});
+</script>
