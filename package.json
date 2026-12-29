@@ -9,7 +9,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "npx playwright test"
+    "test": "npx playwright test",
+    "deploy": "bash scripts/deploy.sh"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
